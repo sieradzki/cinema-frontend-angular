@@ -1,0 +1,45 @@
+<h1>Checkout</h1>
+
+<div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+<div *ngIf="!cartItems.length; else showCart">
+    <p>Your cart is empty.</p>
+</div>
+
+<ng-template #showCart>
+    <div *ngFor="let item of cartItems" class="card mb-3">
+        <div class="row">
+            <div class="col-md-1">
+                <img alt="{{item.movie.title}}" src="{{apiBaseUrl + item.movie.posterUrl}}" height="140" />
+            </div>
+            <div class="col">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Movie: {{ item.movie.title }}
+                    </h5>
+                </div>
+                <p class="card-text">
+                    Screening: {{ item.screening.timeStart | date:'short' }}<br>
+                    Reservation #{{ item.reservationId }}<br>
+                    Seats:
+                    <ng-container *ngFor="let s of item.seats; let last = last">
+                        <span class="me-1">
+                            {{ s }}
+                        </span>
+                        <span *ngIf="!last">,</span>
+                    </ng-container>
+                </p>
+                <div class="row">
+                    Sum: {{ item.screening.price * item.seats.length }}PLN
+                </div>
+            </div>
+        </div>
+</div>
+
+<button
+class="btn btn-success"
+[disabled]="isProcessing"
+(click)="onPay()">
+{{ isProcessing ? 'Processing...' : 'Pay'}}
+</button>
+</ng-template>

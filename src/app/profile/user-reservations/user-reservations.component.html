@@ -1,0 +1,25 @@
+<div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+<div *ngIf="reservations.length; else noReservations">
+    <h3>Your Reservations</h3>
+
+    <div *ngFor="let item of reservations" class="card mb-3">
+        <div class="card-body">
+            <h5>ScreeningId: {{ item.screeningId }}</h5> // TODO!!!!
+            <p>
+                Seats:
+                <ng-container *ngFor="let s of item.seats; let last = last">
+                    <span class="me-1">{{ s.row }}/{{ s.number }}</span><span *ngIf="!last">,</span>
+                </ng-container>
+            </p>
+            <p>Status: {{ getReservationStatus(item.status) }}</p>
+            <button *ngIf="item.status !== 2" class="btn btn-danger btn-sm" (click)="cancelReservation(item.id!)">
+                Cancel Reservation
+            </button>
+        </div>
+    </div>
+</div>
+
+<ng-template #noReservations>
+    <h4>No reservations found.</h4>
+</ng-template>

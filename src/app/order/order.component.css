@@ -1,0 +1,13 @@
+/* .seat-row {
+    margin-bottom: 0.5rem;
+} */
+
+.row-label {
+    width: 1.5rem;
+    text-align: center; 
+    font-weight: 500;
+}
+
+/* .seat-grid { */
+    /* grid-gap: 0.5rem; */
+/* } */

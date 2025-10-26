@@ -1,0 +1,17 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="mb-3">
+        <label>Username</label>
+        <input formControlName="userName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>First Name</label>
+        <input formControlName="firstName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Last Name</label>
+        <input formControlName="lastName" class="form-control" />
+    </div>
+    <button class="btn btn-secondary">Update profile</button>
+    <div *ngIf="error" class="text-danger mt-2">{{ error }}</div>
+    <div *ngIf="success" class="text-success mt-2">{{ success }}</div>
+</form>

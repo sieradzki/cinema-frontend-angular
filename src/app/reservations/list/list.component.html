@@ -1,0 +1,53 @@
+<div *ngIf="screening()?.reservations?.length; else empty">
+    <h5 class="card-title">
+        Movie: {{ movie()?.title }}
+    </h5>
+    Screening: {{ screening()?.timeStart | date:'short' }}<br>
+    <div *ngFor="let item of screening()?.reservations" class="card mb-3">
+        <div class="row">
+            <div class="col">
+                <div class="card-body">
+                    <h5>UserId: {{ item.userId }}</h5> // TODO
+                </div>
+                <p class="card-text">
+                <div class="row">
+                    <div class="col-md-3">
+                        Seats:
+                        <ng-container *ngFor="let s of item.seats; let last = last">
+                            <span class="me-1">
+                                {{ s.row }}/{{ s.number }}
+                            </span>
+                            <span *ngIf="!last">,</span>
+                        </ng-container>
+                    </div>
+                    <div class="col-md-2">
+                        Status: {{ getReservationStatus(item.status) }}
+                    </div>
+                    <button *ngIf="item.status !== 2" class="btn btn-danger btn-sm"
+                        (click)="cancelReservation(item.id!)">
+                        Cancel Reservation
+                    </button>
+                </div>
+                <!-- Seats:
+                    <ng-container *ngFor="let s of item.seats; let last = last">
+                        <span class="me-1">
+                            {{ s }}
+                            <button type="button" class="btn-close btn-sm" aria-label="Remove seat"
+                                (click)="onRemoveSeat(item, s)">
+                            </button>
+                        </span>
+                        <span *ngIf="!last">,</span>
+                    </ng-container> -->
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<ng-template #empty>
+    <h1>No reservations for the selected screening.</h1>
+</ng-template>
+
+<div class="alert alert-danger" *ngIf="errorMessage()">
+    {{errorMessage()}}
+</div>

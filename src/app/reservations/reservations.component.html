@@ -1,0 +1,68 @@
+// note: Ideally this should be a new page but i don't have time so it's just  a repertoire with changed routerLinks
+<h5>Pick the date</h5>
+<div class="d-flex mb-3">
+    <button *ngFor="let day of dayItems()" class="btn me-2"
+        [class.btn-primary]="day.date.toDateString()===selectedDay().toDateString()"
+        [class.btn-outline-secondary]="day.date.toDateString()!==selectedDay().toDateString()" (click)="selectDay(day)">
+        {{ day.label }}
+    </button>
+</div>
+
+<!-- <h5>Pick genre</h5>
+<select>
+    <option value="action">Action</option> <!-- ngFor genres-->
+<!-- </select> -->
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12" *ngFor="let entry of moviesWithScreenings()">
+            <div class="row p-3 align-items-center border-bottom mb-2">
+                <!-- Movie info -->
+                <div class="col-md-3 d-flex">
+                    <img alt="{{entry.movie.title}} poster" src="{{apiBaseurl + entry.movie.posterUrl}}"
+                        class="img-fluid-me-3" style="max-height: 140px;">
+                    <div>
+                        <h5 class="mb-1">
+                            <a class="text-decoration-none text-reset" (click)="onMovieSelected(entry.movie.id)"
+                            [routerLink]="['/movies', entry.movie.id]">
+                            {{entry.movie.title}} </a>
+                        </h5>
+                        <p class="mb-1"> {{ entry.movie.duration }}m</p>
+                        <div>
+                            <span *ngFor="let g of entry.movie.genres" class="badge bg-primary me-1">
+                                {{ g.name}}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Screenings -->
+                <div class="col-md-9">
+                    <div class="btn-group" role="group">
+                        <a *ngFor="let sc of entry.screenings" 
+                        [routerLink]="['/list-reservations']" [queryParams]="{
+                        movieId: entry.movie.id,
+                        screeningId: sc.id,
+                        }"
+                            class="btn btn-outline-secondary">
+                            {{ fmtTime(sc.timeStart.toString()) | date: 'H:mm'}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12" *ngIf="!moviesWithScreenings().length">
+            <div class="alert alert-info">
+                No screenings scheduled for today.
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<ng-template #noShows>
+    <p>No screenings scheduled for {{ selectedDay() | date: 'fullDate' }}</p>
+</ng-template>
+
+<div class="alert alert-danger" *ngIf="errorMessage()">
+    {{errorMessage()}}
+</div>

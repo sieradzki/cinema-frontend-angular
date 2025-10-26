@@ -1,0 +1,72 @@
+<div class="container-fluid" *ngIf="movie() as movie">
+    <div class="row">
+        <div class="col-md-3">
+            <img alt="{{movie.title}}" src="{{apiBaseurl + movie.posterUrl}}" width="260px" height="375px" />
+            <div>
+                <!-- TODO if admin-->
+                <a *ngIf="auth.isLoggedIn() && auth.roles().includes('Admin')" class="btn btn-secondary" role="button" (click)="openEditModal(movie)">Edit
+                </a>
+
+            </div>
+            <h4>
+                {{ movie.title }}
+            </h4>
+            <span> {{movie.duration}}m </span>
+            <div class="row">
+                <div class="col-md-2" *ngFor="let genre of movie.genres">
+                    <span class="badge bg-primary">{{ genre.name }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <!-- <div class="row">
+                <div class="col-md-4">
+                    <h4>
+                        Screenings
+                    </h4>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="row">
+                    <span class="text-muted">{{currentDate | date: 'dd MMM yyyy'}}</span>
+                </div>
+                <div class="col-md-1" *ngFor="let screening of screenings()"> -->
+                    <!-- filter by date but i can't be fucked rn -->
+                    <!-- <button 
+                        type="button" 
+                        class="btn btn-outline-secondary"
+                        (click)="onScreeningSelected(screening.id)"
+                        [routerLink]="['/order']" [queryParams]="{
+                        movieId: movie.id,
+                        screeningId: screening.id,
+                        roomId: screening.roomId
+                        }"
+                        >
+                        {{ screening.timeStart | date: 'H:mm' }}
+                    </button>
+                </div>
+                -->
+                <div class="col-md-1"> <!-- TODO if admin -->
+                    <button 
+                    *ngIf="auth.isLoggedIn() && auth.roles().includes('Admin')"
+                    type="button" 
+                    class="btn btn-outline-secondary"
+                    (click)="openScreeningModal()">
+                        Add a screening
+                    </button>
+                </div>
+
+            <!-- <button type="button" class="btn btn-outline-secondary w-100"> -->
+                <!-- + Show more days -->
+            <!-- </button> -->
+            <h3>Movie description</h3>
+            <p>
+                {{ movie.description }}
+            </p>
+        </div>
+    </div>
+</div>
+<div class="alert alert-danger" *ngIf="errorMessage()">
+    {{errorMessage()}}
+</div>

@@ -1,0 +1,47 @@
+<div class="container-fluid" *ngIf="movies() as movies">
+    <div class="row">
+        <div class="col-md-12">
+            <button type="button" class="btn btn-outline-secondary" (click)="openCreateModal()">
+                + Add a new movie
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="row p-1" *ngFor="let movie of movies">
+                <div class="col-md-1">
+                    <img alt="{{movie.title}} poster" src="{{apiBaseurl + movie.posterUrl}}" height="140px"
+                        width="90px" />
+                    <!-- TODO get image from the api  -->
+                </div>
+                <div class="col-md-11">
+                    <h3>
+                        <a class="text-decoration-none text-reset" (click)="onSelected(movie.id)"
+                            [routerLink]="['/movies', movie.id]">
+                            {{movie.title}} </a>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-1">
+                            {{movie.duration}}m
+                        </div>
+                        <div class="col-md-4">
+                            <div class="row">
+                                <div class="col-md-2" *ngFor="let genre of movie.genres">
+                                    <span class="badge bg-primary">{{ genre.name }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{movie.description}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="alert alert-danger" *ngIf="errorMessage()">
+            {{errorMessage()}}
+        </div>
+    </div>
+</div>

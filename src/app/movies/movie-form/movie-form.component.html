@@ -1,0 +1,47 @@
+<div class="modal-header">
+    <h5 class="modal-title">
+        {{ isEditMode() ? 'Edit Movie' : 'Create Movie' }}
+    </h5>
+    <button type="button" class="btn-close" (click)="activeModal.dismiss()"></button>
+</div>
+
+<div class="modal-body">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input class="form-control" formControlName="title" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" formControlName="description"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Duration (minutes)</label>
+            <input class="form-control" type="number" formControlName="duration" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Poster</label><br />
+            <img *ngIf="form.get('posterUrl')?.value" [src]="apiBaseurl + form.get('posterUrl')?.value" alt="Poster"
+                class="img-thumbnail mb-2" style="max-height: 200px" />
+            <input class="form-control" type="file" (change)="uploadPoster($event)" [disabled]="!movie" />
+            <div class="form-text">Upload new poster</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Genres</label><br />
+            <button *ngFor="let genre of allGenres" class="btn me-1 mb-1"
+                [class.btn-outline-primary]="!isGenreSelected(genre)" [class.btn-primary]="isGenreSelected(genre)"
+                type="button" [disabled]="!movie" (click)="toggleGenre(genre)">
+                {{ genre.name }}
+            </button>
+        </div>
+
+        <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+            {{ isEditMode() ? 'Update' : 'Create' }}
+        </button>
+        <button type="button" class="btn btn-danger" (click)="delete()">Delete</button>
+    </form>
+</div>

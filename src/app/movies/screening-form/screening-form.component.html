@@ -1,0 +1,29 @@
+<div class="modal-header">
+    <h5 class="modal-title">
+        {{ isEditMode() ? 'Edit Screening' : 'Create Screening' }}
+    </h5>
+    <button type="button" class="btn-close" (click)="activeModal.dismiss()"></button>
+</div>
+
+<div class="modal-body">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input id="timeStart" class="form-control" formControlName="timeStart" type="datetime-local" />
+        </div>
+
+        <!-- <div class="mb-3">
+            <label class="form-label">Select room</label>
+            <input type="number" class="form-control" formControlName="roomId"/>
+        </div> -->
+
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input class="form-control" type="number" formControlName="price" step=".01" />
+        </div>
+       <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+            {{ isEditMode() ? 'Update' : 'Create' }}
+        </button>
+        <button type="button" class="btn btn-danger" (click)="delete()">Delete</button>
+    </form>
+</div>

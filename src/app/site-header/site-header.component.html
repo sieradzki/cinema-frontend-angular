@@ -1,0 +1,47 @@
+<div class="container">
+  <header class="d-flex justify-content-center py-3">
+    <ul class="nav nav-pills">
+      <li class="nav-item">
+        <a [routerLink]="['/home']" class="nav-link" aria-current="page">
+          :3nema</a>
+      </li>
+      <div class="vr"></div>
+      <li class="nav-item"><a [routerLink]="['/repertoire']" class="nav-link link-dark">Repertoire</a></li>
+      <li *ngIf="auth.isLoggedIn() && auth.roles().includes('Admin')" class="nav-item"><a [routerLink]="['/movies']"
+          class="nav-link link-dark">Movies</a></li>
+      <li *ngIf="auth.isLoggedIn() && !auth.roles().includes('Admin')" class="nav-item"><a [routerLink]="['/cart']"
+          class="nav-link link-dark">Cart ({{ cart.items().length }})</a></li>
+      <li *ngIf="auth.isLoggedIn() && auth.roles().includes('Admin')" class="nav-item"><a
+          [routerLink]="['/reservations']" class="nav-link link-dark">Reservations</a></li>
+      <!-- hide if logged in  -->
+      <li *ngIf="!auth.isLoggedIn()" class="nav-item"><a [routerLink]="['/login']" class="nav-link link-dark">Log in</a>
+      </li>
+      <li *ngIf="!auth.isLoggedIn()" class="nav-item"><a [routerLink]="['/register']" class="nav-link link-dark">Sign
+          up</a></li>
+
+      <!-- display if logged in  -->
+      <li class="nav-item">
+        <div *ngIf="auth.isLoggedIn()" class="dropdown text-end">
+          <a href="#" class="d-block link-dark text-decoration-none dropdown-toggle" id="dropdownUser1"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            {{ auth.userName() }}
+          </a>
+          <ul class="dropdown-menu text-small" aria-labelledby="dropdownUser1">
+            <li><a class="dropdown-item" [routerLink]="['/profile']">Account</a></li>
+            <li 
+            *ngIf="auth.isLoggedIn() && !auth.roles().includes('Admin')">
+            <a class="dropdown-item" 
+            [routerLink]="['/profile/reservations']" [queryParams]="{
+              userId: auth.userId()
+            }">
+            My reservations</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item" (click)="auth.logout()">Sign out</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </header>
+</div>
